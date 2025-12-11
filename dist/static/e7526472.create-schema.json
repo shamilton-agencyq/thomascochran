@@ -1,0 +1,879 @@
+[
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 70
+              }
+            ],
+            "level": "warning",
+            "message": "Keep under 70 characters for best display"
+          }
+        ],
+        "description": "Title for search engines and browser tabs (50-60 characters recommended)",
+        "name": "metaTitle",
+        "type": "string"
+      },
+      {
+        "rows": 3,
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 170
+              }
+            ],
+            "level": "warning",
+            "message": "Keep under 170 characters for best display"
+          }
+        ],
+        "description": "Description for search engines (150-160 characters recommended)",
+        "name": "metaDescription",
+        "type": "text"
+      },
+      {
+        "options": {
+          "layout": "tags"
+        },
+        "description": "Keywords for SEO (used sparingly by modern search engines)",
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "keywords",
+        "type": "array"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "The canonical URL for this page (leave blank to use default)",
+        "name": "canonicalUrl",
+        "type": "url",
+        "title": "Canonical URL"
+      },
+      {
+        "initialValue": false,
+        "description": "Hide this page from search engines",
+        "name": "noIndex",
+        "type": "boolean"
+      },
+      {
+        "initialValue": false,
+        "description": "Tell search engines not to follow links on this page",
+        "name": "noFollow",
+        "type": "boolean"
+      }
+    ],
+    "name": "seo",
+    "type": "object",
+    "title": "SEO Settings"
+  },
+  {
+    "fields": [
+      {
+        "description": "Title for social media sharing (defaults to meta title if not set)",
+        "name": "ogTitle",
+        "type": "string",
+        "title": "OG Title"
+      },
+      {
+        "rows": 3,
+        "description": "Description for social media sharing (defaults to meta description if not set)",
+        "name": "ogDescription",
+        "type": "text",
+        "title": "OG Description"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "description": "Image for social media sharing (1200x630px recommended for best display)",
+        "name": "ogImage",
+        "type": "image",
+        "title": "OG Image"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Website",
+              "value": "website"
+            },
+            {
+              "title": "Article",
+              "value": "article"
+            },
+            {
+              "title": "Profile",
+              "value": "profile"
+            }
+          ]
+        },
+        "initialValue": "website",
+        "name": "ogType",
+        "type": "string",
+        "title": "OG Type"
+      }
+    ],
+    "name": "openGraph",
+    "type": "object",
+    "title": "Open Graph / Social Sharing"
+  },
+  {
+    "fields": [
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Summary",
+              "value": "summary"
+            },
+            {
+              "title": "Summary Large Image",
+              "value": "summary_large_image"
+            }
+          ]
+        },
+        "initialValue": "summary_large_image",
+        "name": "cardType",
+        "type": "string"
+      },
+      {
+        "description": "Twitter @username (without the @)",
+        "name": "twitterHandle",
+        "type": "string"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "description": "Image for Twitter cards (falls back to OG image if not set)",
+        "name": "twitterImage",
+        "type": "image"
+      }
+    ],
+    "name": "twitterCard",
+    "type": "object"
+  },
+  {
+    "fields": [
+      {
+        "description": "Full name for Person schema",
+        "name": "personName",
+        "type": "string"
+      },
+      {
+        "description": "Professional title (e.g., 'Executive Advisor')",
+        "name": "personJobTitle",
+        "type": "string",
+        "title": "Job Title"
+      },
+      {
+        "rows": 3,
+        "description": "Brief biography for structured data",
+        "name": "personDescription",
+        "type": "text"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "description": "Professional photo for structured data",
+        "name": "personImage",
+        "type": "image"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Personal website URL",
+        "name": "personUrl",
+        "type": "url",
+        "title": "Person URL"
+      },
+      {
+        "description": "Contact email for structured data",
+        "name": "personEmail",
+        "type": "string",
+        "title": "Contact Email"
+      },
+      {
+        "description": "Links to social media profiles (LinkedIn, Twitter, etc.)",
+        "of": [
+          {
+            "validation": [
+              {
+                "rules": [
+                  {
+                    "flag": "uri",
+                    "constraint": {
+                      "options": {
+                        "scheme": [
+                          "/^http$/",
+                          "/^https$/"
+                        ],
+                        "allowRelative": false,
+                        "relativeOnly": false,
+                        "allowCredentials": false
+                      }
+                    }
+                  }
+                ],
+                "level": "error"
+              }
+            ],
+            "type": "url"
+          }
+        ],
+        "name": "sameAs",
+        "type": "array",
+        "title": "Social Profiles"
+      },
+      {
+        "description": "Company or organization name (if applicable)",
+        "name": "organizationName",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Organization website URL",
+        "name": "organizationUrl",
+        "type": "url",
+        "title": "Organization URL"
+      },
+      {
+        "options": {
+          "layout": "tags"
+        },
+        "description": "Areas of expertise for the knowsAbout field",
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "knowledgeAreas",
+        "type": "array",
+        "title": "Areas of Knowledge/Expertise"
+      },
+      {
+        "description": "Educational institutions",
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "name",
+                "type": "string",
+                "title": "Institution Name"
+              },
+              {
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "uri",
+                        "constraint": {
+                          "options": {
+                            "scheme": [
+                              "/^http$/",
+                              "/^https$/"
+                            ],
+                            "allowRelative": false,
+                            "relativeOnly": false,
+                            "allowCredentials": false
+                          }
+                        }
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "name": "url",
+                "type": "url",
+                "title": "Institution URL"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "alumniOf",
+        "type": "array",
+        "title": "Education / Alumni Of"
+      },
+      {
+        "description": "Current organizations",
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "name",
+                "type": "string",
+                "title": "Organization Name"
+              },
+              {
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "uri",
+                        "constraint": {
+                          "options": {
+                            "scheme": [
+                              "/^http$/",
+                              "/^https$/"
+                            ],
+                            "allowRelative": false,
+                            "relativeOnly": false,
+                            "allowCredentials": false
+                          }
+                        }
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "name": "url",
+                "type": "url",
+                "title": "Organization URL"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "worksFor",
+        "type": "array",
+        "title": "Current Employer / Works For"
+      }
+    ],
+    "name": "jsonLd",
+    "type": "object",
+    "title": "JSON-LD / Structured Data"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "siteTitle",
+        "type": "string"
+      },
+      {
+        "description": "Name displayed in the hero section (e.g., 'Tom Cochran')",
+        "name": "heroName",
+        "type": "string"
+      },
+      {
+        "description": "Tagline below the name (e.g., 'Strategic Tech Advisor to CEOs & Boards')",
+        "name": "heroTagline",
+        "type": "string"
+      },
+      {
+        "rows": 3,
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "heroQuote",
+        "type": "text"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "contactEmail",
+        "type": "string"
+      },
+      {
+        "name": "copyrightText",
+        "type": "string"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "name": "siteLogo",
+        "type": "image"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "description": "Optional background image for the hero section",
+        "name": "heroBackgroundImage",
+        "type": "image"
+      },
+      {
+        "options": {
+          "accept": "video/mp4"
+        },
+        "description": "Optional background video for the hero section (MP4)",
+        "name": "heroBackgroundVideo",
+        "type": "file"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "description": "Optional background image for the Call to Action section",
+        "name": "ctaBackgroundImage",
+        "type": "image",
+        "title": "CTA Background Image"
+      },
+      {
+        "name": "seo",
+        "type": "seo",
+        "title": "SEO Settings"
+      },
+      {
+        "name": "openGraph",
+        "type": "openGraph",
+        "title": "Open Graph / Social Sharing"
+      },
+      {
+        "name": "twitterCard",
+        "type": "twitterCard"
+      },
+      {
+        "name": "jsonLd",
+        "type": "jsonLd",
+        "title": "JSON-LD / Structured Data"
+      }
+    ],
+    "name": "siteSettings",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "initialValue": "About Me",
+        "name": "title",
+        "type": "string",
+        "title": "Section Title"
+      },
+      {
+        "rows": 3,
+        "description": "Bold introductory text displayed below the header",
+        "name": "tagline",
+        "type": "text"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "of": [
+          {
+            "marks": {
+              "annotations": [
+                {
+                  "i18nTitleKey": "inputs.portable-text.annotation.link",
+                  "options": {
+                    "modal": {
+                      "type": "popover"
+                    }
+                  },
+                  "fields": [
+                    {
+                      "validation": [
+                        {
+                          "rules": [
+                            {
+                              "flag": "uri",
+                              "constraint": {
+                                "options": {
+                                  "scheme": [
+                                    "/^http$/",
+                                    "/^https$/",
+                                    "/^tel$/",
+                                    "/^mailto$/"
+                                  ],
+                                  "allowRelative": true,
+                                  "relativeOnly": false,
+                                  "allowCredentials": false
+                                }
+                              }
+                            }
+                          ],
+                          "level": "error"
+                        }
+                      ],
+                      "description": "A valid web, email, phone, or relative link.",
+                      "name": "href",
+                      "type": "url",
+                      "title": "Link"
+                    }
+                  ],
+                  "name": "link",
+                  "type": "object"
+                }
+              ],
+              "decorators": [
+                {
+                  "value": "strong",
+                  "title": "Strong"
+                },
+                {
+                  "value": "em",
+                  "title": "Italic"
+                },
+                {
+                  "value": "code",
+                  "title": "Code"
+                },
+                {
+                  "value": "underline",
+                  "title": "Underline"
+                },
+                {
+                  "value": "strike-through",
+                  "title": "Strike"
+                }
+              ]
+            },
+            "lists": [
+              {
+                "value": "bullet",
+                "title": "Bulleted list"
+              },
+              {
+                "value": "number",
+                "title": "Numbered list"
+              }
+            ],
+            "styles": [
+              {
+                "value": "normal",
+                "title": "Normal"
+              },
+              {
+                "value": "h1",
+                "title": "Heading 1"
+              },
+              {
+                "value": "h2",
+                "title": "Heading 2"
+              },
+              {
+                "value": "h3",
+                "title": "Heading 3"
+              },
+              {
+                "value": "h4",
+                "title": "Heading 4"
+              },
+              {
+                "value": "h5",
+                "title": "Heading 5"
+              },
+              {
+                "value": "h6",
+                "title": "Heading 6"
+              },
+              {
+                "value": "blockquote",
+                "title": "Quote"
+              }
+            ],
+            "of": [],
+            "type": "block"
+          }
+        ],
+        "name": "biography",
+        "type": "array"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "name": "profileImage",
+        "type": "image"
+      }
+    ],
+    "name": "about",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "description": "Bold text displayed below the blue line",
+        "name": "subtitle",
+        "type": "string"
+      },
+      {
+        "rows": 3,
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "description": "Icon name (e.g., 'users', 'briefcase', 'cog')",
+        "name": "icon",
+        "type": "string",
+        "title": "Icon Identifier"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 0
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "order",
+        "type": "number",
+        "title": "Display Order"
+      }
+    ],
+    "name": "service",
+    "type": "document",
+    "title": "Who I Work With"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "companyName",
+        "type": "string"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "name": "logo",
+        "type": "image",
+        "title": "Company Logo"
+      },
+      {
+        "rows": 2,
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 0
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "order",
+        "type": "number",
+        "title": "Display Order"
+      }
+    ],
+    "name": "workplace",
+    "type": "document",
+    "title": "Where I've Worked"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 0
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "order",
+        "type": "number",
+        "title": "Display Order"
+      }
+    ],
+    "name": "speakingLocation",
+    "type": "document"
+  }
+]

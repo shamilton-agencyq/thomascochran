@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    },
+    "context7": {
+      "command": "bash",
+      "args": ["scripts/mcp-wrapper.sh", "npx", "-y", "@upstash/context7-mcp@latest"]
+    },
+    "github": {
+      "command": "bash",
+      "args": ["scripts/mcp-wrapper.sh", "npx", "-y", "@modelcontextprotocol/server-github"]
+    },
+    "sanity": {
+      "command": "bash",
+      "args": ["scripts/mcp-wrapper.sh", "npx", "-y", "@sanity/mcp-server@latest"]
+    },
+    "figma": {
+      "command": "bash",
+      "args": ["scripts/mcp-wrapper.sh", "npx", "-y", "figma-developer-mcp"]
+    }
+  }
+}
