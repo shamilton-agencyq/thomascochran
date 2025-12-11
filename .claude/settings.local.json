@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx shadcn@latest add:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx sanity@latest init --env)",
+      "Bash(curl:*)",
+      "Bash(pkill:*)",
+      "Bash(cat:*)",
+      "WebFetch(domain:thomascochran.com)",
+      "mcp__sanity__get_initial_context",
+      "Bash(npx tsx:*)",
+      "Bash(SANITY_API_WRITE_TOKEN=sk89lEAc7k31fOUUykS6t7oHTImDSk2DlBhT4DfOtA8sEWbtH6iqkjgBlkSpxCscdTy4dpmPt9R6uoWwMyoSP8BXc5gO9WWl7R0BPFfF9pT8WdD7MyqWOxijPfvyQiM9DmS6617TWSs3HDkXK6MWDGZl3qxML11Rb0XwN9acAUFyyHCxdjbe npx tsx:*)",
+      "Bash(source .env.local)",
+      "Bash(SANITY_API_WRITE_TOKEN=\"$SANITY_API_WRITE_TOKEN\" npx tsx:*)",
+      "mcp__sanity__query_documents",
+      "Bash(npm run dev:*)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "shadcn",
+    "context7",
+    "github",
+    "sanity",
+    "figma"
+  ]
+}
